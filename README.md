@@ -1,10 +1,10 @@
 # DT Money
 
-**English** · [Português](./README.pt-BR.md)
+**English** · [Português](./README.pt-BR.md) · [Live demo](https://paulfms.github.io/dt-money-frontend/)
 
 ## About
 
-Record income and expenses, search the transaction list, and compare incoming and outgoing totals. A local JSON API keeps entries between visits.
+Record income and expenses, search the transaction list, and compare incoming and outgoing totals. The demo starts with six sample transactions and saves new entries in this browser. Clearing site data removes your entries.
 
 ## Screenshots across devices
 
@@ -18,10 +18,11 @@ Record income and expenses, search the transaction list, and compare incoming an
 
 | Location | Responsibility |
 | --- | --- |
-| [`src/contexts/TransactionsContext.tsx`](./src/contexts/TransactionsContext.tsx) | React context fetches and creates transactions through Axios. JSON Server stores entries in server.json. |
+| [`src/contexts/TransactionsContext.tsx`](./src/contexts/TransactionsContext.tsx) | React context loads transactions and refreshes the active search after a new entry. |
+| [`src/lib/transactions.ts`](./src/lib/transactions.ts) | The Pages build uses localStorage. In local development, Axios reads and writes transactions through JSON Server. |
 | [`src/hooks/useSummary.ts`](./src/hooks/useSummary.ts) | Derives the summary cards from the transactions currently loaded in the interface. |
 
-[Original project notes and acknowledgments](https://github.com/paulfms/react-dt-money-frontend/blob/496e43224c930950b743f1de38b4e869569dd80e/README.md)
+[Original project notes and acknowledgments](https://github.com/paulfms/dt-money-frontend/blob/496e43224c930950b743f1de38b4e869569dd80e/README.md)
 
 ## How to test locally
 
@@ -39,3 +40,5 @@ In a second terminal, start the interface and open the address printed by the de
 ```sh
 npm run dev
 ```
+
+To try the standalone Pages build locally, run `npm ci`, `npm run build:pages`, then `npm run preview`.

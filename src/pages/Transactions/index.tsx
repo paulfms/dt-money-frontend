@@ -12,6 +12,8 @@ export function Transactions() {
         return context.transactions;
     });
 
+    const error = useContextSelector(TransactionsContext, context => context.error);
+
     return (
         <div>
             <Header />
@@ -20,6 +22,7 @@ export function Transactions() {
             <TransactionsContainer>
 
                 <SearchForm />
+                {error && <p role="alert">{error}</p>}
 
                 <TransactionsTable>
                     <tbody>

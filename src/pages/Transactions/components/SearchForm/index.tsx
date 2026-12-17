@@ -28,15 +28,14 @@ export function SearchForm() {
 
     async function handleSearchTransactions(data: SearchFormInputs) {
         await fetchTransactions(data.query)
-        
-        console.log(data)
+
     }
 
     return (
         <SearchFormContainer onSubmit={handleSubmit(handleSearchTransactions)}>
             <input 
             type="text" 
-            placeholder="Buque por transações"
+            placeholder="Busque por transações"
             {...register('query')}
             />
 

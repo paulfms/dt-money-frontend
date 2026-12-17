@@ -9,7 +9,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:pages": "tsc -b && vite build --mode pages --base=./"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -33,7 +34,7 @@
     "@vitejs/plugin-react": "^2.0.0",
     "eslint": "^8.20.0",
     "json-server": "^0.17.0",
-    "typescript": "^4.6.4",
+    "typescript": "5.8.3",
     "vite": "^3.0.0"
   }
 }

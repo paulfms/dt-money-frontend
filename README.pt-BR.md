@@ -1,10 +1,10 @@
 # DT Money
 
-[English](./README.md) · **Português**
+[English](./README.md) · **Português** · [Demonstração](https://paulfms.github.io/dt-money-frontend/)
 
 ## Sobre
 
-Registre entradas e saídas, pesquise na lista de transações e compare os totais. Uma API JSON local conserva os registros entre visitas.
+Registre entradas e saídas, pesquise na lista de transações e compare os totais. A demonstração começa com seis transações de exemplo e salva novos registros neste navegador. Limpar os dados do site remove os seus registros.
 
 ## Capturas em diferentes dispositivos
 
@@ -18,10 +18,11 @@ Registre entradas e saídas, pesquise na lista de transações e compare os tota
 
 | Local | Responsabilidade |
 | --- | --- |
-| [`src/contexts/TransactionsContext.tsx`](./src/contexts/TransactionsContext.tsx) | O contexto React consulta e cria transações via Axios. O JSON Server persiste os registros em server.json. |
+| [`src/contexts/TransactionsContext.tsx`](./src/contexts/TransactionsContext.tsx) | O contexto React carrega as transações e atualiza a busca ativa após um novo cadastro. |
+| [`src/lib/transactions.ts`](./src/lib/transactions.ts) | A versão do Pages usa localStorage. No desenvolvimento local, o Axios consulta e grava as transações via JSON Server. |
 | [`src/hooks/useSummary.ts`](./src/hooks/useSummary.ts) | Calcula os valores dos cartões de resumo a partir das transações carregadas na interface. |
 
-[Notas e agradecimentos originais do projeto](https://github.com/paulfms/react-dt-money-frontend/blob/496e43224c930950b743f1de38b4e869569dd80e/README.md)
+[Notas e agradecimentos originais do projeto](https://github.com/paulfms/dt-money-frontend/blob/496e43224c930950b743f1de38b4e869569dd80e/README.md)
 
 ## Como testar localmente
 
@@ -39,3 +40,5 @@ Em outro terminal, inicie a interface e abra o endereço indicado pelo servidor 
 ```sh
 npm run dev
 ```
+
+Para testar a versão do Pages localmente, execute `npm ci`, `npm run build:pages` e depois `npm run preview`.

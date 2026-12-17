@@ -1,4 +1,5 @@
 /* eslint-disable react/react-in-jsx-scope */
+import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowCircleDown, ArrowCircleUp, X } from "phosphor-react";
 import * as z from 'zod';
@@ -19,6 +20,7 @@ const newTransactionFormSchema = z.object({
 type NewTransactionFormInputs = z.infer<typeof newTransactionFormSchema>;
 
 export function NewTransactionModal() {
+    const [saveError, setSaveError] = useState(false);
     const createTransaction = useContextSelector(
         TransactionsContext,
         (context) => {
@@ -38,15 +40,13 @@ export function NewTransactionModal() {
         }
     })
     async function handleCreateNewTransaction(data: NewTransactionFormInputs) {
-        const { description, price, category, type } = data
-
-        await createTransaction({
-            description,
-            price,
-            category,
-            type,
-        })
-        reset();
+        setSaveError(false);
+        try {
+            await createTransaction(data);
+            reset();
+        } catch {
+            setSaveError(true);
+        }
     }
 
     return (
@@ -109,6 +109,7 @@ export function NewTransactionModal() {
 
                     </Controller>
 
+                    {saveError && <p role="alert">Não foi possível salvar a transação. Tente novamente.</p>}
                     <button type="submit" disabled={isSubmitting}>
                         Cadastrar
                     </button>
