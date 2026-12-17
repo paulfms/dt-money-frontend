@@ -21,7 +21,7 @@ Registre entradas e saídas, pesquise na lista de transações e compare os tota
 | [`src/contexts/TransactionsContext.tsx`](./src/contexts/TransactionsContext.tsx) | O contexto React consulta e cria transações via Axios. O JSON Server persiste os registros em server.json. |
 | [`src/hooks/useSummary.ts`](./src/hooks/useSummary.ts) | Calcula os valores dos cartões de resumo a partir das transações carregadas na interface. |
 
-[Notas e agradecimentos originais do projeto](https://github.com/paulfms/projeto-react-dt-money-frontend/blob/496e43224c930950b743f1de38b4e869569dd80e/README.md)
+[Notas e agradecimentos originais do projeto](https://github.com/paulfms/react-dt-money-frontend/blob/496e43224c930950b743f1de38b4e869569dd80e/README.md)
 
 ## Como testar localmente
 
